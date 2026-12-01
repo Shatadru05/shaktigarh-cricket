@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shaktigarh Batting OVR Calculator v2.32</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shaktigarh Batting OVR Calculator v2.37</title><style>
 :root{color-scheme:dark;--bg:#0d1117;--panel:#151b23;--panel2:#1b2430;--line:#2d3948;--text:#edf2f7;--muted:#9aa8b8;--accent:#f4c95d;--green:#73d6a0;--red:#ff8e8e}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0d1117,#111b26 55%,#0c1118);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{padding:25px 18px 18px;max-width:1100px;margin:auto}header .eyebrow{letter-spacing:.15em;font-size:11px;color:var(--accent);font-weight:800}h1{margin:6px 0;font-size:clamp(27px,5vw,40px);line-height:1.1}header p{color:var(--muted);margin:8px 0 0}
@@ -22,31 +22,30 @@ input.position-box-12,input.position-box-34,input.position-box-56,input.position
 .ovr-fill{height:100%;min-width:2px;border-radius:4px;background:linear-gradient(90deg,#3b6489,#7aa7cc)}.ovr-row.top1 .ovr-fill{background:linear-gradient(90deg,#8f7436,#e1c36e)}.ovr-row.top2 .ovr-fill{background:linear-gradient(90deg,#647181,#b8c3d0)}.ovr-row.top3 .ovr-fill{background:linear-gradient(90deg,#80583c,#c59469)}
 .ovr-value{text-align:right;font-weight:800;font-size:13px;font-variant-numeric:tabular-nums}.ovr-empty{font-size:12px;color:var(--muted);padding:12px 0}
 
-/* Full-width desktop workspace: live OVR and player card stay side-by-side in a sticky right rail */
+/* Full-width desktop workspace: preserve the original player-card and radar proportions in the sticky right rail */
 header{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}
 main{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}
-.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(540px,44vw);gap:16px;align-items:start;width:100%}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 804px;gap:16px;align-items:start;width:100%}
 .main-column{min-width:0}
 .main-column>.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
-.sticky-sidebar{position:sticky;top:12px;align-self:start;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:12px;max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526579 transparent;padding-right:2px}
-.sticky-sidebar>.card{width:100%;min-width:0;grid-column:auto;padding:13px}
-.sticky-sidebar>.card:first-child{position:sticky;top:0;align-self:start}
+.sticky-sidebar{position:sticky;top:12px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;max-height:none;overflow:visible;padding-right:0}
+.sticky-sidebar>.card{width:100%;min-width:0;grid-column:auto;padding:12px}
+.sticky-sidebar>.card:first-child{align-self:start}
+
 .sticky-sidebar .sectionhead{align-items:flex-start}
+.sticky-sidebar>.card:last-child{width:fit-content;max-width:100%}
+.sticky-sidebar>.card:last-child .player-showcase{width:max-content;max-width:100%}
 .sticky-sidebar .sectionhead h2{font-size:15px}
-.sticky-sidebar .career-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.sticky-sidebar .career-metrics{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .sticky-sidebar .career-metrics .metric{padding:8px}
 .sticky-sidebar .career-metrics .metric strong{font-size:18px}
 .sticky-sidebar .metric strong{font-size:23px}
-.sticky-sidebar .player-showcase{grid-template-columns:minmax(0,1fr);gap:8px}
-.sticky-sidebar .player-card-wrap{width:100%;max-width:100%;aspect-ratio:1/1;padding:0}
-.sticky-sidebar .player-card{width:100%;max-width:100%;height:auto;min-height:0;aspect-ratio:1/1;padding:12px}
-.sticky-sidebar .pc-name{font-size:18px}
-.sticky-sidebar .pc-ovr-num{font-size:38px}
-.sticky-sidebar .pc-rating{font-size:25px}
-.sticky-sidebar .radar-panel{width:100%;max-width:none;aspect-ratio:auto;padding:9px}
-.sticky-sidebar .radar-svg{max-height:150px}
-.sticky-sidebar .radar-note,.sticky-sidebar .formhint{font-size:10px}
-@media(min-width:721px) and (max-width:1099px){.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;width:100%;max-height:none;overflow:visible;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.sticky-sidebar>.card:first-child{position:static}}
+.sticky-sidebar .player-showcase{grid-template-columns:repeat(2,minmax(0,390px));justify-content:start;gap:12px;width:100%}
+.sticky-sidebar .player-card-wrap{width:100%;max-width:390px;aspect-ratio:1/1;padding:0;min-width:0}
+.sticky-sidebar .player-card{width:100%;max-width:390px;height:auto;min-height:0;aspect-ratio:1/1;padding:14px 15px 12px}
+.sticky-sidebar .radar-panel{width:100%;max-width:390px;aspect-ratio:1/1;padding:10px;min-width:0}
+.sticky-sidebar .radar-svg{max-height:290px}
+@media(min-width:721px) and (max-width:1199px){.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;width:100%;max-height:none;overflow:visible;grid-template-columns:minmax(0,1fr)} }
 @media(max-width:720px){header,main{padding-left:18px;padding-right:18px}.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;max-height:none;overflow:visible;width:100%;order:2;display:flex;flex-direction:column}.sticky-sidebar>.card:first-child{position:static}.sticky-sidebar .player-showcase{grid-template-columns:minmax(0,1fr)}.sticky-sidebar .player-card{width:100%;max-width:390px;padding:14px}.sticky-sidebar .radar-svg{max-height:290px}.main-column>.grid{grid-template-columns:repeat(12,minmax(0,1fr))}}
 
 @media(max-width:720px){.curvegrid{grid-template-columns:repeat(2,minmax(0,1fr))}.span8,.span4,.span6{grid-column:span 12}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:10px}.metric strong{font-size:23px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding-top:20px}}
@@ -154,7 +153,7 @@ main{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right
 <div class="metric"><small>Boundaries / innings</small><strong id="boundariesPerInnDisplay">—</strong></div>
 <div class="metric"><small>Sixes / innings</small><strong id="sixesPerInnDisplay">—</strong></div>
 <div class="metric"><small>Boundary-run percentage</small><strong id="boundaryPctDisplay">—</strong></div>
-</div><p class="formhint" id="warnings"></p></section><section class="card span12"><div class="sectionhead"><h2>Player card</h2><span class="pill">FIFA-style · live ratings</span></div><p class="formhint">A shareable-looking card preview. OVR and all seven attribute ratings update live; ratings are rounded to whole numbers and retain the calculator's muted blue → teal → gold spectrum.</p><div class="player-showcase"><div class="player-card-wrap"><div class="player-card" id="playerCard" aria-label="Batting player card"><div class="pc-top"><div><div class="pc-club">SHAKTIGARH CRICKET</div><div class="pc-name" id="pcName">YOUR PLAYER</div><div class="pc-role">BATTER · CAREER PROFILE</div></div><div class="pc-ovr"><div class="pc-ovr-num" id="pcOvr">—</div><div class="pc-ovr-label">OVR</div></div></div><div class="pc-divider"></div><div class="pc-attrs" id="pcAttrs"></div><div class="pc-spectrum"></div><div class="pc-foot"><span>PLAYER RATING</span><span>OVR / 100</span></div></div></div><div class="radar-panel"><div class="radar-title"><span>ATTRIBUTE RADAR</span><span>0–100</span></div><div id="battingRadar" aria-label="Live batting attribute radar plot"></div><p class="radar-note">Muted blue → teal → gold spectrum · Live attribute scores</p></div></div><div class="btns"><button type="button" id="printPlayerCard">Download Card as PNG</button></div></section></aside></div><footer>Shaktigarh Batting OVR · v2.32 · Use consistent scorekeeping rules for every player. Back up important records with JSON export.</footer></main>
+</div><p class="formhint" id="warnings"></p></section><section class="card span12"><div class="sectionhead"><h2>Player card</h2><span class="pill">FIFA-style · live ratings</span></div><p class="formhint">A shareable-looking card preview. OVR and all seven attribute ratings update live; ratings are rounded to whole numbers and retain the calculator's muted blue → teal → gold spectrum.</p><div class="player-showcase"><div class="player-card-wrap"><div class="player-card" id="playerCard" aria-label="Batting player card"><div class="pc-top"><div><div class="pc-club">SHAKTIGARH CRICKET</div><div class="pc-name" id="pcName">YOUR PLAYER</div><div class="pc-role">BATTER · CAREER PROFILE</div></div><div class="pc-ovr"><div class="pc-ovr-num" id="pcOvr">—</div><div class="pc-ovr-label">OVR</div></div></div><div class="pc-divider"></div><div class="pc-attrs" id="pcAttrs"></div><div class="pc-spectrum"></div><div class="pc-foot"><span>PLAYER RATING</span><span>OVR / 100</span></div></div></div><div class="radar-panel"><div class="radar-title"><span>ATTRIBUTE RADAR</span><span>0–100</span></div><div id="battingRadar" aria-label="Live batting attribute radar plot"></div><p class="radar-note">Muted blue → teal → gold spectrum · Live attribute scores</p></div></div><div class="btns"><button type="button" id="printPlayerCard">Download Card as PNG</button></div></section></aside></div><footer>Shaktigarh Batting OVR · v2.37 · Use consistent scorekeeping rules for every player. Back up important records with JSON export.</footer></main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
