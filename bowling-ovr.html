@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Shaktigarh Bowling OVR Calculator v1.60</title>
+<title>Shaktigarh Bowling OVR Calculator v1.82</title>
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--panel:#151b23;--panel2:#1b2430;--line:#2d3948;--text:#edf2f7;--muted:#9aa8b8;--accent:#f4c95d;--green:#73d6a0;--red:#ff8e8e}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0d1117,#111b26 55%,#0c1118);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 header{padding:25px 18px 18px;max-width:1100px;margin:auto}header .eyebrow{letter-spacing:.15em;font-size:11px;color:var(--accent);font-weight:800}h1{margin:6px 0;font-size:clamp(27px,5vw,40px);line-height:1.1}header p{color:var(--muted);margin:8px 0 0}
 main{max-width:1100px;margin:auto;padding:0 18px 45px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:rgba(21,27,35,.96);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}
-h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.career-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.career-metrics .metric{padding:10px}.career-metrics .metric strong{font-size:21px}.metric{padding:13px;border-radius:12px;background:var(--panel2);min-width:0}.metric.career-ovr{padding:13px;background:linear-gradient(145deg,#292653,#242344);border:1px solid #5145a8;box-shadow:inset 0 1px 0 rgba(167,139,250,.12)}.metric.career-ovr strong{font-size:27px}.metric.career-ovr small{color:#c4b5fd}.metric.career-ovr em{color:#c4b5fd}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:27px;display:block;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric em{font-style:normal;color:var(--muted);font-size:11px}
+h2{font-size:17px;margin:0 0 13px}h3{font-size:14px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.career-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.career-metrics .metric{padding:10px}.career-metrics .metric strong{font-size:21px}.metric{padding:13px;border-radius:12px;background:var(--panel2);min-width:0}.metric.career-ovr{padding:13px;background:linear-gradient(145deg,#292653,#242344);border:1px solid #5145a8;box-shadow:inset 0 1px 0 rgba(167,139,250,.12)}.metric.career-ovr small{color:#c4b5fd}.metric.career-ovr em{color:#c4b5fd}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{font-size:27px;display:block;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric em{font-style:normal;color:var(--muted);font-size:11px}
 label{display:block;color:#c5d0dd;font-size:12px;margin:0 0 5px}input,select{width:100%;min-width:0;background:#0e141c;border:1px solid #344254;border-radius:9px;color:var(--text);padding:10px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}input[type=number]{font-variant-numeric:tabular-nums}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.attr{padding:12px 0;border-bottom:1px solid var(--line)}.attr:last-child{border:0}.attrtop{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.attrname{font-weight:700}.pill{border:1px solid #3a4757;border-radius:999px;padding:2px 8px;color:var(--muted);font-size:11px;white-space:nowrap}.bar{height:7px;background:#27313d;border-radius:999px;overflow:hidden}.bar>i{height:100%;display:block;background:linear-gradient(90deg,#8292a5,#73d6a0);border-radius:999px;width:0}.weightrow{display:grid;grid-template-columns:1fr 65px;gap:12px;align-items:center;margin:12px 0}.weightrow input{padding:7px}.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}button{border:1px solid #465466;background:#202b38;color:var(--text);padding:9px 12px;border-radius:9px;font-weight:650;cursor:pointer}button.primary{background:var(--accent);color:#1a1b1d;border-color:var(--accent)}button:hover{filter:brightness(1.08)}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:600}td input{min-width:70px;padding:7px}.formhint{font-size:12px;color:var(--muted);margin-top:7px}.warning{color:#ffd68b}.ok{color:var(--green)}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:8px}.hidden{display:none!important}footer{color:var(--muted);font-size:12px;margin-top:14px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .curvegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}.curvecard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0;overflow:hidden}.curvecard h3{margin:0 0 4px}.curvecard p{font-size:11px;color:var(--muted);margin:4px 0}.curvecard p.curve-description{font-size:11px;color:var(--muted);line-height:1.4;margin:3px 0 5px}.curveplot{width:100%;height:auto;display:block;max-width:100%}.curveformula{font:11px ui-monospace,monospace;color:var(--accent);overflow-wrap:anywhere;word-break:break-word}.curvecard p.curveformula{color:var(--accent)}.player-curve-position{font-size:11px!important;color:var(--green)!important;border-top:1px solid var(--line);padding-top:6px;margin-top:6px!important;overflow-wrap:anywhere}/* Database OVR ranking graph */
 .ovr-chart{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(10,15,22,.45)}
@@ -88,6 +88,45 @@ label{display:block;color:#c5d0dd;font-size:12px;margin:0 0 5px}input,select{wid
 .central-db-card button#loadLatestBattingDatabase:disabled,.central-db-card button#loadLatestBowlingDatabase:disabled{opacity:.72;cursor:wait}
 .central-db-card .status{color:var(--muted);margin-top:8px}
 @media(max-width:520px){.central-db-card{padding:15px !important}.central-db-card button#loadLatestBattingDatabase,.central-db-card button#loadLatestBowlingDatabase{font-size:13px;min-height:44px;padding:10px}}
+
+/* Batting-calculator layout parity: full-width workspace and sticky right rail. */
+main{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}
+/* Full-width desktop workspace: preserve the original player-card and radar proportions in the sticky right rail */
+header{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}
+main{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right:clamp(18px,2.2vw,36px)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 804px;gap:16px;align-items:start;width:100%}
+.main-column{min-width:0}
+.main-column>.grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+.sticky-sidebar{position:sticky;top:12px;align-self:start;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;max-height:none;overflow:visible;padding-right:0}
+.sticky-sidebar>.card{width:100%;min-width:0;grid-column:auto;padding:12px}
+.sticky-sidebar>.card:first-child{align-self:start}
+
+.sticky-sidebar .sectionhead{align-items:flex-start}
+.sticky-sidebar .sectionhead h2{font-size:15px}
+.sticky-sidebar .metric strong{font-size:23px}
+.sticky-sidebar>.card:last-child{width:fit-content;max-width:100%}
+.sticky-sidebar>.card:last-child 
+.sticky-sidebar .career-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.sticky-sidebar .career-metrics .metric{padding:8px}
+.sticky-sidebar .career-metrics .metric strong{font-size:18px}
+.sticky-sidebar .player-showcase{grid-template-columns:repeat(2,minmax(0,390px));justify-content:start;gap:12px;width:100%}
+.sticky-sidebar .player-card-wrap{width:100%;max-width:390px;aspect-ratio:1/1;padding:0;min-width:0}
+.sticky-sidebar .player-card{width:100%;max-width:390px;height:auto;min-height:0;aspect-ratio:1/1;padding:14px 15px 12px}
+.sticky-sidebar .radar-panel{width:100%;max-width:390px;aspect-ratio:1/1;padding:10px;min-width:0}
+.sticky-sidebar .radar-svg{max-height:290px}
+/* Career OVR stats: four columns by two rows to reduce fixed-rail height. */
+/* Match the compact Career OVR stat-tile proportions used in the batting calculator. */
+.sticky-sidebar .career-metrics{gap:6px}
+.sticky-sidebar .career-metrics .metric{padding:6px 8px;min-height:0}
+.sticky-sidebar .career-metrics .metric small{font-size:10px;line-height:1.1;margin:0}
+.sticky-sidebar .career-metrics .metric strong{font-size:18px;line-height:1.15;margin:1px 0}
+.sticky-sidebar .career-metrics .metric em{display:block;font-size:10px;line-height:1.1;margin:0}
+
+.sticky-sidebar .career-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row;gap:6px}
+/* Keep the right rail sticky on ordinary desktop/laptop widths; stack only on compact screens. */
+@media(min-width:721px) and (max-width:1199px){.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;width:100%;max-height:none;overflow:visible;grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){header,main{padding-left:18px;padding-right:18px}.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;right:auto;max-height:none;overflow:visible;width:100%;order:2;display:flex;flex-direction:column}.sticky-sidebar>.card:first-child{position:static}.sticky-sidebar .player-showcase{grid-template-columns:minmax(0,1fr)}.sticky-sidebar .player-card{width:100%;max-width:390px;padding:14px}.sticky-sidebar .radar-svg{max-height:290px}.main-column>.grid{grid-template-columns:repeat(12,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -97,10 +136,10 @@ label{display:block;color:#c5d0dd;font-size:12px;margin:0 0 5px}input,select{wid
 <p>Tennis-ball short format · Nine attributes · Editable weights · Local autosave</p>
 </header>
 <main>
-<div class="grid">
+<div class="workspace"><div class="main-column"><div class="grid">
 
 
-<section class="card span8">
+<section class="card span12">
 <div class="sectionhead"><h2>Player & career statistics</h2><span class="pill" id="saveBadge">Autosave ready</span></div>
 <div class="fields">
 <div class="field full"><label for="player">Player name</label><input id="player" placeholder="Enter bowler name" autocomplete="off"></div>
@@ -134,29 +173,9 @@ label{display:block;color:#c5d0dd;font-size:12px;margin:0 0 5px}input,select{wid
 <p class="formhint">Overs use cricket notation: 12.3 means 12 overs and 3 balls, not 12.3 decimal overs. Dot-ball rate uses legal balls (overs × 6); boundary damage uses (4 × fours + 6 × sixes) per over. Enter consistent scorecard totals.</p>
 <div id="validation" class="status"></div>
 </section>
-<section class="card span4">
-<div class="sectionhead"><h2>Career OVR</h2><span class="pill">Live rating</span></div>
-<div class="metric career-ovr"><small>BOWLING OVR</small><strong id="ovr">—</strong><em>/ 100</em></div>
-<div class="metrics career-metrics" style="margin-top:9px">
-<div class="metric"><small>Economy</small><strong id="econ">—</strong><em>runs / over</em></div>
-<div class="metric"><small>Wickets</small><strong id="wktRate">—</strong><em>per innings</em></div>
-<div class="metric"><small>Extras rate</small><strong id="extrasRate">—</strong><em>per over</em></div>
-<div class="metric"><small>Wicket haul</small><strong id="bestFig">—</strong><em>best figures</em></div>
-<div class="metric"><small>Experience</small><strong id="expCount">0</strong><em>innings</em></div>
-<div class="metric"><small>Dot-ball rate</small><strong id="dotRate">—</strong><em>% of legal balls</em></div>
-<div class="metric"><small>Boundary runs</small><strong id="boundaryRate">—</strong><em>per over conceded</em></div>
-<div class="metric"><small>Bowling strike rate</small><strong id="strikeRate">—</strong><em>legal balls / wicket</em></div>
-</div>
-<p class="formhint" id="confidence">Enter statistics to calculate a rating.</p>
-</section>
+
 <section class="haul-panel span12" id="haulDistributionPanel"><div class="haul-head"><div><div class="haul-title">WICKET-HAUL DISTRIBUTION</div><div class="haul-player" id="haulPlotPlayer">YOUR PLAYER</div></div><span class="pill" id="haulPlotMatches">Enter haul data</span></div><div id="haulDistributionPlot" aria-label="Single-player wicket-haul histogram with right-skewed fitted distribution curve"></div><div class="haul-legend"><span><i class="haul-swatch" style="background:rgba(140,154,170,.24);border:1px solid #65c7b2;box-sizing:border-box"></i>Actual histogram · teal outline</span><span><i class="haul-swatch" style="height:3px;background:linear-gradient(90deg,#8c9aaa,#9aaec0,#65c7b2,#f4c95d)"></i>Negative-binomial fit · spectrum</span></div><p class="haul-note">Bars show the observed share of matches; the curve is a negative-binomial fitted distribution guide.</p></section>
-<section class="card span12" id="playerCardSection">
-<div class="sectionhead"><h2>Player card</h2><span class="pill">FIFA-style · live ratings</span></div>
-<p class="formhint">A shareable-looking card preview. OVR and all nine attribute ratings update live; ratings are rounded to whole numbers and retain the calculator's muted blue → teal → gold spectrum.</p>
-<div class="player-showcase"><div class="player-card-wrap"><div class="player-card" id="playerCard" aria-label="Bowling player card">
-<div class="pc-top"><div><div class="pc-club">SHAKTIGARH CRICKET</div><div class="pc-name" id="pcName">YOUR PLAYER</div><div class="pc-role">BOWLER · CAREER PROFILE</div></div><div class="pc-ovr"><div class="pc-ovr-num" id="pcOvr">—</div><div class="pc-ovr-label">OVR</div></div></div>
-<div class="pc-divider"></div><div class="pc-attrs" id="pcAttrs"></div><div class="pc-spectrum"></div><div class="pc-foot"><span>PLAYER RATING</span><span>OVR / 100</span></div>
-</div></div><div class="radar-panel"><div class="radar-title"><span>ATTRIBUTE RADAR</span><span>0–100</span></div><div id="bowlingRadar" aria-label="Live bowling attribute radar plot"></div><p class="radar-note">Muted blue → teal → gold spectrum · Live attribute scores</p></div></div><div class="btns"><button type="button" id="printPlayerCard">Download Card as PNG</button></div></section>
+
 <section class="card span6">
 <h2>Attribute ratings</h2>
 <div id="attributes"></div>
@@ -232,7 +251,26 @@ label{display:block;color:#c5d0dd;font-size:12px;margin:0 0 5px}input,select{wid
 <div class="status" id="dataStatus">Your data is saved locally in this browser. Export JSON to move it to another device.</div>
 </section>
 </div>
-<footer>Shaktigarh Bowling OVR · v1.72 Target-calibrated IMP · Use the same scorekeeping rules for every player. Back up important records with JSON export.</footer>
+</div><aside class="sticky-sidebar"><section class="card">
+<div class="sectionhead"><h2>Career OVR</h2><span class="pill">Live rating</span></div>
+<div class="metric career-ovr"><small>BOWLING OVR</small><strong id="ovr">—</strong><em>/ 100</em></div>
+<div class="metrics career-metrics" style="margin-top:9px">
+<div class="metric"><small>Economy</small><strong id="econ">—</strong><em>runs / over</em></div>
+<div class="metric"><small>Wickets</small><strong id="wktRate">—</strong><em>per innings</em></div>
+<div class="metric"><small>Extras rate</small><strong id="extrasRate">—</strong><em>per over</em></div>
+<div class="metric"><small>Wicket haul</small><strong id="bestFig">—</strong><em>best figures</em></div>
+<div class="metric"><small>Experience</small><strong id="expCount">0</strong><em>innings</em></div>
+<div class="metric"><small>Dot-ball rate</small><strong id="dotRate">—</strong><em>% of legal balls</em></div>
+<div class="metric"><small>Boundary runs</small><strong id="boundaryRate">—</strong><em>per over conceded</em></div>
+<div class="metric"><small>Bowling strike rate</small><strong id="strikeRate">—</strong><em>legal balls / wicket</em></div>
+</div>
+</section><section class="card span12" id="playerCardSection">
+<div class="sectionhead"><h2>Player card</h2><span class="pill">FIFA-style · live ratings</span></div>
+<p class="formhint">A shareable-looking card preview. OVR and all nine attribute ratings update live; ratings are rounded to whole numbers and retain the calculator's muted blue → teal → gold spectrum.</p>
+<div class="player-showcase"><div class="player-card-wrap"><div class="player-card" id="playerCard" aria-label="Bowling player card">
+<div class="pc-top"><div><div class="pc-club">SHAKTIGARH CRICKET</div><div class="pc-name" id="pcName">YOUR PLAYER</div><div class="pc-role">BOWLER · CAREER PROFILE</div></div><div class="pc-ovr"><div class="pc-ovr-num" id="pcOvr">—</div><div class="pc-ovr-label">OVR</div></div></div>
+<div class="pc-divider"></div><div class="pc-attrs" id="pcAttrs"></div><div class="pc-spectrum"></div><div class="pc-foot"><span>PLAYER RATING</span><span>OVR / 100</span></div>
+</div></div><div class="radar-panel"><div class="radar-title"><span>ATTRIBUTE RADAR</span><span>0–100</span></div><div id="bowlingRadar" aria-label="Live bowling attribute radar plot"></div><p class="radar-note">Muted blue → teal → gold spectrum · Live attribute scores</p></div></div><div class="btns"><button type="button" id="printPlayerCard">Download Card as PNG</button></div></section></aside><footer>Shaktigarh Bowling OVR · v1.82 Target-calibrated IMP · Use the same scorekeeping rules for every player. Back up important records with JSON export.</footer>
 </main>
 <script>
 (() => {
@@ -478,7 +516,7 @@ function renderHaulDistribution(){
 function render(){let m=getMetrics(),scores=scoresFrom(m),ovr=calcOVR(scores),nw=normalizedWeights();updatePlayerCard(ovr,scores);renderBowlingRadar(scores);renderHaulDistribution();$('ovr').textContent=ovr===null?'—':fmt(ovr,1);$('ovr').style.color=ratingColor(ovr);$('econ').textContent=m.econ===null?'—':fmt(m.econ,2);$('wktRate').textContent=m.wpi===null?'—':fmt(m.wpi,2);$('extrasRate').textContent=m.ep===null?'—':fmt(m.ep,2);$('bestFig').textContent=num('bestW')?`${num('bestW')}/${num('bestR')}`:'—';$('expCount').textContent=fmt(m.inn,0);$('dotRate').textContent=m.dotPct===null?'—':fmt(m.dotPct,1);$('boundaryRate').textContent=m.boundaryRate===null?'—':fmt(m.boundaryRate,2);$('strikeRate').textContent=m.strikeRate===null?'—':fmt(m.strikeRate,2);$('weightTotal').textContent=`Total ${fmt(nw.sum,0)}%`;drawCurves(m,scores);
 Object.keys(weights).forEach(k=>{let norm=nw.normalized[k]||0;$('norm-'+k).textContent=`Normalised ${fmt(norm,1)}%`;let el=$('weight-'+k);if(document.activeElement!==el)el.value=weights[k];});
 Object.entries(scores).forEach(([k,s])=>{$('score-'+k).textContent=s===null?'N/A':fmt(s,1);$('score-'+k).style.color=ratingColor(s);$('bar-'+k).style.width=(s===null?0:s)+'%';$('bar-'+k).style.background=s===null?'var(--muted)':s>=90?'linear-gradient(90deg,#c7a13b,#f4c95d)':s>=80?'linear-gradient(90deg,#368e87,#73d6a0)':s>=60?'linear-gradient(90deg,#64778b,#a6b6c5)':'linear-gradient(90deg,#64778b,#a6b6c5)';$('desc-'+k).textContent=s===null?'Insufficient data for this attribute':k==='IMP'?'Haul-point rate mapped to editable target score and sensitivity; histogram counts must sum to innings':k==='EXP'?'Linear innings-to-target score; reaches 100 at the target and stays capped':k==='DOM'?'Logistic maiden-over rate: poor 2%, target 7%, elite 13%':k==='DOT'?'Dot balls / legal balls; fixed arctan curve, approximately 80 attribute at 60%' :k==='BND'?'Boundary runs conceded per over; lower is better':k==='STR'?'Exponential decay: 100 at STR 10, about 84 at 14, 50 at 20':`Weight after normalisation: ${fmt(nw.normalized[k]||0,1)}%`;});
-let valid=Number.isFinite(m.balls)&&m.balls>=0;let errs=[];if(!valid)errs.push('Overs must use valid cricket notation, e.g. 12.3.');if(m.maidens>m.overs)errs.push('Maidens cannot exceed overs bowled.');if(m.balls>=0&&m.dots>m.balls)errs.push('Dot balls cannot exceed legal balls bowled (overs × 6).');if(m.fours+m.sixes>m.overs*6)errs.push('Boundary count exceeds legal balls bowled; check your totals.');if(m.wickets>m.inn*10&&m.inn>0)errs.push('Wickets look unusually high relative to innings; check your data.');const histIdsForValidation=['dist0','dist1','dist2','dist3','dist4','dist5','dist6','dist7','dist8plus'];const histEnteredForValidation=histIdsForValidation.some(id=>$(id).value.trim()!=='');const histSumForValidation=histIdsForValidation.reduce((sum,id)=>sum+num(id),0);if(histEnteredForValidation&&histSumForValidation!==m.inn)errs.push(`Wicket-haul histogram totals ${histSumForValidation}, but bowling innings is ${m.inn}; IMP needs the counts to match.`);if(histEnteredForValidation&&histIdsForValidation.some(id=>$(id).value.trim()!==''&&!Number.isInteger(Number($(id).value))))errs.push('Wicket-haul histogram counts must be whole numbers.');if(!histEnteredForValidation&&m.inn>0)errs.push('Enter the wicket-haul histogram to calculate the new IMP attribute.');if(m.inn===0&&(m.wickets||m.runs||m.balls||m.maidens||m.extras||m.dots||m.fours||m.sixes))errs.push('Enter bowling innings to contextualise the aggregate stats.');$('validation').textContent=errs.join(' ');$('validation').className='status '+(errs.length?'warning':'ok');$('confidence').textContent=m.inn<5?'Limited sample: treat this OVR as provisional.':m.inn<10?'Moderate sample: ratings may shift as more innings are added.':'Established sample, assuming scorecards are complete.';
+let valid=Number.isFinite(m.balls)&&m.balls>=0;let errs=[];if(!valid)errs.push('Overs must use valid cricket notation, e.g. 12.3.');if(m.maidens>m.overs)errs.push('Maidens cannot exceed overs bowled.');if(m.balls>=0&&m.dots>m.balls)errs.push('Dot balls cannot exceed legal balls bowled (overs × 6).');if(m.fours+m.sixes>m.overs*6)errs.push('Boundary count exceeds legal balls bowled; check your totals.');if(m.wickets>m.inn*10&&m.inn>0)errs.push('Wickets look unusually high relative to innings; check your data.');const histIdsForValidation=['dist0','dist1','dist2','dist3','dist4','dist5','dist6','dist7','dist8plus'];const histEnteredForValidation=histIdsForValidation.some(id=>$(id).value.trim()!=='');const histSumForValidation=histIdsForValidation.reduce((sum,id)=>sum+num(id),0);if(histEnteredForValidation&&histSumForValidation!==m.inn)errs.push(`Wicket-haul histogram totals ${histSumForValidation}, but bowling innings is ${m.inn}; IMP needs the counts to match.`);if(histEnteredForValidation&&histIdsForValidation.some(id=>$(id).value.trim()!==''&&!Number.isInteger(Number($(id).value))))errs.push('Wicket-haul histogram counts must be whole numbers.');if(!histEnteredForValidation&&m.inn>0)errs.push('Enter the wicket-haul histogram to calculate the new IMP attribute.');if(m.inn===0&&(m.wickets||m.runs||m.balls||m.maidens||m.extras||m.dots||m.fours||m.sixes))errs.push('Enter bowling innings to contextualise the aggregate stats.');$('validation').textContent=errs.join(' ');$('validation').className='status '+(errs.length?'warning':'ok');
 }
 function state(){return {version:1,player:Object.fromEntries(ids.map(id=>[id,$(id).value])),weights};}
 function readDatabase(){try{const d=JSON.parse(localStorage.getItem(DB_KEY)||'[]');playerDatabase=Array.isArray(d)?d.filter(x=>x&&x.player&&typeof x.player.player==='string'):[];}catch(e){playerDatabase=[];}}
