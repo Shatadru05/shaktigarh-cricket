@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shaktigarh Bowling OVR Calculator v1.82</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0d1117;--panel:#151b23;--panel2:#1b2430;--line:#2d3948;--text:#edf2f7;--muted:#9aa8b8;--accent:#f4c95d;--green:#73d6a0;--red:#ff8e8e}
 *{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#0d1117,#111b26 55%,#0c1118);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -127,10 +130,182 @@ main{max-width:none;width:100%;padding-left:clamp(18px,2.2vw,36px);padding-right
 @media(min-width:721px) and (max-width:1199px){.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;width:100%;max-height:none;overflow:visible;grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){header,main{padding-left:18px;padding-right:18px}.workspace{display:flex;flex-direction:column}.main-column{width:100%}.sticky-sidebar{position:static;right:auto;max-height:none;overflow:visible;width:100%;order:2;display:flex;flex-direction:column}.sticky-sidebar>.card:first-child{position:static}.sticky-sidebar .player-showcase{grid-template-columns:minmax(0,1fr)}.sticky-sidebar .player-card{width:100%;max-width:390px;padding:14px}.sticky-sidebar .radar-svg{max-height:290px}.main-column>.grid{grid-template-columns:repeat(12,minmax(0,1fr))}}
 
+
+/* Shaktigarh revamped visual system — presentation only */
+:root{
+  color-scheme:dark;
+  --bg:#11111b;--bg2:#171725;--panel:#1c1c2d;--panel2:#24243a;
+  --line:#35354c;--text:#f2f0e9;--muted:#a4a2b5;
+  --accent:#b8f36b;--green:#b8f36b;--red:#fa8dc7;
+  --violet:#b9a6ff;--pink:#fa8dc7;
+  --shadow:0 18px 50px #05050d55;
+}
+html{background:var(--bg)}
+body{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 86% -8%,#b9a6ff20,transparent 34%),
+    radial-gradient(ellipse at 8% 30%,#b8f36b0b,transparent 30%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+body::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,#b8f36b 0%,#b9a6ff 55%,#fa8dc7 100%);
+  z-index:20;pointer-events:none;
+}
+header{
+  position:relative;
+  max-width:none;
+  padding:34px max(28px,calc((100vw - 1460px)/2)) 25px;
+  border-bottom:1px solid #ffffff12;
+  background:linear-gradient(180deg,#171725b8,#11111b00);
+}
+header .eyebrow{
+  color:var(--accent);
+  font-family:"DM Mono",ui-monospace,monospace;
+  font-size:10px;letter-spacing:.17em;text-transform:uppercase;
+}
+h1{
+  font-family:"Space Grotesk",system-ui,sans-serif;
+  font-weight:600;letter-spacing:-.055em;
+  color:var(--text);
+}
+header p{color:var(--muted);font-size:13px}
+main{max-width:1460px;padding:24px 28px 52px}
+.card{
+  background:linear-gradient(145deg,#1d1d30f5,#191929f5);
+  border:1px solid var(--line);
+  border-radius:5px;
+  box-shadow:0 12px 32px #05050d22,inset 0 1px 0 #ffffff08;
+}
+h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.025em}
+h2{color:var(--text)}
+.sub,label,footer{color:var(--muted)}
+label{font-family:"DM Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.035em}
+.metric{
+  background:#25253a;
+  border:1px solid #3a3a52;
+  border-radius:4px;
+}
+.metric.career-ovr{
+  background:linear-gradient(135deg,#30294e,#24213b 78%);
+  border:1px solid #7662b8;
+  box-shadow:inset 0 1px 0 #b9a6ff22,0 8px 24px #08061233;
+}
+.metric.career-ovr small,.metric.career-ovr em{color:#c7baff}
+.metric strong{color:var(--text)}
+input,select{
+  background:#131321;border:1px solid #41415a;border-radius:3px;color:var(--text);
+  accent-color:var(--accent);
+}
+input:focus,select:focus{border-color:var(--violet);box-shadow:0 0 0 2px #b9a6ff20}
+input[type=range]{accent-color:var(--accent)}
+button{
+  background:#29293e;border:1px solid #494960;color:var(--text);
+  border-radius:3px;transition:background .18s,border-color .18s,transform .18s;
+}
+button:hover{background:#34344d;border-color:#77718f}
+button.primary{
+  background:var(--accent);border-color:var(--accent);color:#171725;
+  font-weight:750;
+}
+button.primary:hover{background:#d0ff91;border-color:#d0ff91}
+.pill{
+  border-color:#4b4965;border-radius:3px;color:#c4bfd3;
+  font-family:"DM Mono",ui-monospace,monospace;
+}
+.bar{background:#33334a;border-radius:2px}
+.attr{border-bottom-color:#35354c}
+.tablewrap{border:1px solid #35354c;border-radius:4px}
+table{color:var(--text)}
+th{color:#b9a6ff}
+td,th{border-color:#35354c}
+.sectionhead{border-bottom:1px solid #ffffff0d;padding-bottom:8px;margin-bottom:12px}
+.warning{border-color:#fa8dc755!important}
+.ok{color:#b8f36b!important}
+.status{font-family:"DM Mono",ui-monospace,monospace}
+footer{border-top:1px solid #ffffff10;padding-top:12px}
+.theme-switch{
+  position:absolute;right:max(28px,calc((100vw - 1460px)/2));top:30px;
+  display:inline-flex;align-items:center;gap:9px;padding:8px 11px;
+  background:#24243a;border:1px solid #45455e;border-radius:3px;
+  color:#d8d4e5;font:10px "DM Mono",ui-monospace,monospace;
+  letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
+}
+.theme-switch .theme-dot{
+  width:7px;height:7px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 10px #b8f36b88;
+}
+@media(max-width:720px){
+  header{padding:28px 18px 20px}
+  main{padding:18px 12px 38px}
+  .theme-switch{top:17px;right:16px;padding:7px 8px;font-size:9px}
+  header .eyebrow{padding-right:105px;font-size:9px}
+}
+[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f0f7;--bg2:#e9e5f1;--panel:#fff;--panel2:#f5f1fa;
+  --line:#d8d0e5;--text:#211d2e;--muted:#706a82;
+  --accent:#628f27;--green:#628f27;--red:#b44d86;
+  --violet:#7459bd;--pink:#b44d86;
+}
+[data-theme="light"] body{
+  background:
+    radial-gradient(ellipse at 86% -8%,#b9a6ff35,transparent 34%),
+    radial-gradient(ellipse at 8% 30%,#b8f36b16,transparent 30%),
+    var(--bg);
+  color:var(--text);
+}
+[data-theme="light"] header{
+  background:linear-gradient(180deg,#e9e5f1d9,#f3f0f700);
+  border-bottom-color:#211d2e18;
+}
+[data-theme="light"] h1,[data-theme="light"] h2,[data-theme="light"] h3,
+[data-theme="light"] .metric strong{color:#211d2e}
+[data-theme="light"] header p,[data-theme="light"] .sub,[data-theme="light"] label,
+[data-theme="light"] footer{color:#706a82}
+[data-theme="light"] .card{
+  background:linear-gradient(145deg,#fff,#f0ecf6);
+  border-color:#d8d0e5;box-shadow:0 12px 32px #30264a12;
+}
+[data-theme="light"] .metric{background:#eeeaf5;border-color:#d8d0e5}
+[data-theme="light"] .metric.career-ovr{
+  background:linear-gradient(135deg,#e5def6,#f0ebfa);
+  border-color:#b5a5dc;box-shadow:inset 0 1px 0 #ffffffaa,0 8px 24px #30264a10;
+}
+[data-theme="light"] .metric.career-ovr small,[data-theme="light"] .metric.career-ovr em{color:#7459bd}
+[data-theme="light"] input,[data-theme="light"] select{
+  background:#fff;border-color:#d0c8dc;color:#211d2e;
+}
+[data-theme="light"] button{background:#e9e5f1;border-color:#d0c8dc;color:#302a3d}
+[data-theme="light"] button:hover{background:#ded8eb;border-color:#aa9bc9}
+[data-theme="light"] button.primary{background:#628f27;border-color:#628f27;color:#fff}
+[data-theme="light"] button.primary:hover{background:#52791f;border-color:#52791f}
+[data-theme="light"] .pill{border-color:#d0c8dc;color:#706a82}
+[data-theme="light"] .bar{background:#ded8e8}
+[data-theme="light"] .attr{border-bottom-color:#ded8e8}
+[data-theme="light"] .tablewrap{border-color:#d8d0e5}
+[data-theme="light"] table{color:#211d2e}
+[data-theme="light"] th{color:#7459bd}
+[data-theme="light"] td,[data-theme="light"] th{border-color:#ded8e8}
+[data-theme="light"] .sectionhead{border-bottom-color:#211d2e12}
+[data-theme="light"] footer{border-top-color:#211d2e15}
+[data-theme="light"] .theme-switch{background:#fff;border-color:#d8d0e5;color:#514a60}
+[data-theme="light"] .theme-switch .theme-dot{background:#7459bd;box-shadow:0 0 8px #7459bd66}
+
+</style>
+<style id="revamped-theme-refinement">
+/* Revamped theme refinement: full-width layout, square geometry, one typeface */
+html,body{width:100%;max-width:none;margin:0}
+header{width:100%;max-width:none!important;box-sizing:border-box;padding-left:clamp(18px,2.2vw,36px)!important;padding-right:clamp(18px,2.2vw,36px)!important}
+main{width:100%;max-width:none!important;box-sizing:border-box;margin:0;padding-left:clamp(18px,2.2vw,36px)!important;padding-right:clamp(18px,2.2vw,36px)!important}
+*,*::before,*::after{font-family:"Space Grotesk",system-ui,sans-serif!important;border-radius:0!important}
 </style>
 </head>
 <body>
-<header>
+<header><button class="theme-switch" type="button" data-sc-theme-toggle aria-label="Switch colour theme"><span class="theme-dot"></span><span data-sc-theme-label>Light mode</span></button>
 <div class="eyebrow">SHAKTIGARH CRICKET • PLAYER ANALYTICS</div>
 <h1>Bowling OVR Calculator</h1>
 <p>Tennis-ball short format · Nine attributes · Editable weights · Local autosave</p>
@@ -594,5 +769,32 @@ $('importFile').addEventListener('change',async e=>{let file=e.target.files[0];i
 makeAttrs();makeWeights();load();readDatabase();renderDatabase();render();save();
 })();
 </script>
+
+<script>
+(function(){
+  const root=document.documentElement;
+  const key='shaktigarh-calculator-theme';
+  let saved='dark';
+  try{saved=localStorage.getItem(key)||'dark'}catch(e){}
+  root.setAttribute('data-theme',saved==='light'?'light':'dark');
+  const toggle=document.querySelector('[data-sc-theme-toggle]');
+  const label=document.querySelector('[data-sc-theme-label]');
+  function sync(){
+    const light=root.getAttribute('data-theme')==='light';
+    if(label) label.textContent=light?'Dark mode':'Light mode';
+    if(toggle) toggle.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');
+  }
+  if(toggle){
+    toggle.addEventListener('click',function(){
+      const next=root.getAttribute('data-theme')==='light'?'dark':'light';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem(key,next)}catch(e){}
+      sync();
+    });
+  }
+  sync();
+})();
+</script>
+
 </body>
 </html>
